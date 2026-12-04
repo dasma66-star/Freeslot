@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f1fe" />
+    <title>FreeSlot — Your week, in sync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body class="has-tabbar">
+    <!-- ICON SPRITE -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path d="m8 12.5 2.8 2.8L16.5 9.5" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" /><circle cx="12" cy="12" r="1.2" /><circle cx="19" cy="12" r="1.2" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" /><path d="M10 20a2.2 2.2 0 0 0 4 0" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 8h8M8 12h8M8 16h5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></symbol>
+    </svg>
+
+    <!-- HEADER -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="greeting" href="./app.html#dashboard" style="text-decoration: none; color: inherit">
+          <span class="greeting-avatar" id="user-avatar" aria-hidden="true">·</span>
+          <span><small>Welcome back</small><strong id="user-name">Student</strong></span>
+        </a>
+        <div class="nav-actions">
+          <button class="icon-btn" id="notif-btn" type="button" aria-label="Notifications">
+            <svg class="icon"><use href="#i-bell" /></svg><span class="dot-badge hidden" id="notif-badge">0</span>
+          </button>
+          <button class="icon-btn" id="menu-btn" type="button" aria-label="Account menu">
+            <svg class="icon"><use href="#i-more" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard', this)">
+        <svg class="icon"><use href="#i-home" /></svg>Home
+      </button>
+      <button class="nav-btn" data-view="groups" onclick="switchView('groups', this)">
+        <svg class="icon"><use href="#i-users" /></svg>Groups
+      </button>
+      <button class="nav-fab" type="button" aria-label="Add to timetable" onclick="openAddSlot()">
+        <svg class="icon"><use href="#i-plus" /></svg>
+      </button>
+      <button class="nav-btn" data-view="timetable" onclick="switchView('timetable', this)">
+        <svg class="icon"><use href="#i-list" /></svg>Timetable
+      </button>
+      <button class="nav-btn" data-view="calendar" onclick="switchView('calendar', this)">
+        <svg class="icon"><use href="#i-calendar" /></svg>Calendar
+      </button>
+    </nav>
+
+    <main class="app-container">
+      <!-- ================================================= HOME -->
+      <section id="view-dashboard" class="view-section">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow" id="dash-eyebrow">Overview</span>
+            <h1 class="page-title">Your week, in sync</h1>
+            <p class="page-subtitle">A clearer view of your classes, free time and confirmed group sessions.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddSlot()">
+            <svg class="icon"><use href="#i-plus" /></svg>Add busy slot
+          </button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stack">
+            <div class="hero-card" aria-live="polite">
+              <span class="hero-sparkles" aria-hidden="true">+ +</span>
+              <div style="position: relative; z-index: 1">
+                <div class="hero-eyebrow" id="hero-date">Today</div>
+                <div class="hero-title" id="hero-title">Your day has<br />open hours</div>
+                <p class="hero-sub">Between 8:00 AM and 6:00 PM</p>
+              </div>
+              <div class="hero-ring" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <circle class="ring-track" cx="42" cy="42" r="36" />
+                  <circle class="ring-value" id="hero-ring" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2" />
+                </svg>
+                <span id="hero-ring-label">0h</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Weekly overview</h2>
+                <span class="badge badge-code" id="semester-badge">Semester 1</span>
+              </div>
+              <div class="legend-bar">
+                <div class="legend-item"><span class="legend-swatch busy"></span>Lecture / lab</div>
+                <div class="legend-item"><span class="legend-swatch free"></span>Open free period</div>
+                <div class="legend-item"><span class="legend-swatch meeting"></span>Group meeting</div>
+              </div>
+              <div class="timetable-wrapper">
+                <div class="timetable-grid" id="timetable-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="week-strip-head">
+                <span class="section-label" id="week-month">This week</span>
+                <div class="week-nav">
+                  <button type="button" aria-label="Previous week" onclick="shiftWeek(-1)"><svg class="icon"><use href="#i-left" /></svg></button>
+                  <button type="button" aria-label="Next week" onclick="shiftWeek(1)"><svg class="icon"><use href="#i-right" /></svg></button>
+                </div>
+              </div>
+              <div class="week-strip" id="week-strip" role="tablist" aria-label="Choose a day"></div>
+
+              <div class="card-header" style="margin-top: var(--space-6); margin-bottom: var(--space-4)">
+                <h2 class="card-title" id="timeline-title">Today's timetable</h2>
+                <button class="link-btn" type="button" onclick="switchView('timetable')">Edit</button>
+              </div>
+              <div class="timeline" id="day-timeline"></div>
+            </div>
+
+            <aside class="card">
+              <div class="card-header">
+                <h2 class="card-title">Upcoming meetings</h2>
+                <span class="badge badge-free" id="meeting-count">0</span>
+              </div>
+              <div class="slot-list" id="confirmed-meetings-list"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================= TIMETABLE -->
+      <section id="view-timetable" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">My timetable</span>
+            <h1 class="page-title">Add your classes</h1>
+            <p class="page-subtitle">Add lectures, labs and tutorials so FreeSlot knows when you're busy and can find time that works for everyone.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">New schedule activity</h2>
+              </div>
+
+              <form id="timetable-form" class="form-grid" novalidate onsubmit="handleAddSlot(event)">
+                <div class="form-group">
+                  <label class="form-label" for="activity-title">Course / activity name</label>
+                  <input class="form-control" id="activity-title" type="text" list="my-courses" placeholder="e.g. CSM 351 Software Engineering" maxlength="60" />
+                  <datalist id="my-courses"></datalist>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="activity-day">Day of week</label>
+                  <select class="form-control" id="activity-day">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                  </select>
+                </div>
+
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="start-time">Start time</label>
+                    <input class="form-control" id="start-time" type="time" value="16:00" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="end-time">End time</label>
+                    <input class="form-control" id="end-time" type="time" value="17:00" />
+                  </div>
+                </div>
+
+                <div id="timetable-feedback" class="slot-block free hidden" role="status"></div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save to timetable</button>
+                  <button type="button" class="btn btn-outline" onclick="switchView('dashboard')">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Your weekly classes</h2>
+                <span class="text-muted">Tap × to remove</span>
+              </div>
+              <div class="timeline" id="class-list"></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">This week</h2>
+              </div>
+              <div class="stat-grid">
+                <div class="stat busy"><b id="stat-classes">0</b><span>Classes</span></div>
+                <div class="stat free"><b id="stat-free">0h</b><span>Free</span></div>
+                <div class="stat meeting"><b id="stat-meetings">0</b><span>Meetings</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <ul class="tip-list">
+                <li>
+                  <span class="tile-icon"><svg class="icon"><use href="#i-clock" /></svg></span>
+                  <div><strong>Sample times to start</strong>We placed your courses at sample times. Remove any that are wrong and add the real ones.</div>
+                </li>
+                <li>
+                  <span class="tile-icon"><svg class="icon"><use href="#i-users" /></svg></span>
+                  <div><strong>Synced automatically</strong>Your groups see busy blocks only — never course details.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================= GROUPS -->
+      <section id="view-groups" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow" id="group-eyebrow">Study group</span>
+            <h1 class="page-title">Find a group time</h1>
+            <p class="page-subtitle">Compare everyone's schedules and choose a slot together.</p>
+          </div>
+          <span class="badge badge-code" style="font-size: var(--font-size-xs); padding: 8px 14px" id="invite-code">Invite code</span>
+        </div>
+
+        <div class="chip-row" id="course-chips" role="tablist" aria-label="Your study groups"></div>
+
+        <div class="dashboard-grid" id="groups-body">
+          <div class="card">
+            <div class="card-soft">
+              <span class="section-label">Your group</span>
+              <div class="avatar-row">
+                <div class="avatar-stack" id="group-avatars"></div>
+                <span class="sync-status"><svg class="icon" style="width: 16px; height: 16px"><use href="#i-check" /></svg><span id="sync-label">Schedules added</span></span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: var(--space-6)">
+              <span class="section-label" id="duration-label">Meeting length</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="duration-label" id="duration-filter" tabindex="-1">
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-min="30" onclick="setDuration(30, this)">30 min</button>
+                <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-min="60" onclick="setDuration(60, this)">1 hour</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-min="120" onclick="setDuration(120, this)">2 hours</button>
+              </div>
+            </div>
+
+            <div class="card-header" style="margin-top: var(--space-8); margin-bottom: var(--space-4)">
+              <h2 class="card-title">Best times this week</h2>
+              <span class="text-muted" id="match-count">0 matches</span>
+            </div>
+
+            <div class="slot-list" id="mutual-slots-container" role="radiogroup" aria-label="Suggested times"></div>
+
+            <div class="notice mt-4" id="match-notice">
+              <svg class="icon"><use href="#i-check" /></svg>
+              <span id="match-notice-text">Matches your 1-hour preference</span>
+            </div>
+            <div id="group-error" class="slot-block error hidden mt-4" role="alert"></div>
+
+            <button class="btn btn-primary btn-block btn-lg mt-4" id="confirm-btn" type="button" onclick="confirmSelected()">Confirm this time</button>
+            <button class="btn btn-outline btn-block mt-4" id="details-link" type="button" onclick="openBooking()">Add details &amp; venue</button>
+          </div>
+
+          <aside class="card">
+            <div class="card-header">
+              <h2 class="card-title">Group members</h2>
+              <span class="badge badge-code" id="member-count">0</span>
+            </div>
+            <ul class="member-list" id="member-list"></ul>
+
+            <hr class="divider" />
+
+            <div class="form-group">
+              <label class="form-label" for="join-code">Join another group</label>
+              <div class="input-row">
+                <input class="form-control" id="join-code" type="text" placeholder="e.g. CSM355-G2" maxlength="20" onkeydown="if (event.key === 'Enter') joinGroup()" />
+                <button class="btn btn-primary" type="button" onclick="joinGroup()">Join</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="card empty-state hidden" id="groups-empty">
+          You haven't chosen any courses for study groups yet.
+        </div>
+      </section>
+
+      <!-- ================================================= CALENDAR -->
+      <section id="view-calendar" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Plan ahead</span>
+            <h1 class="page-title">Your calendar</h1>
+            <p class="page-subtitle">See classes and group meetings at a glance, then plan study time, deadlines and personal tasks around them.</p>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="calGoToday()">Today</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="cal-head">
+              <span class="cal-month" id="cal-month">Month</span>
+              <div class="week-nav">
+                <button type="button" aria-label="Previous month" onclick="shiftMonth(-1)"><svg class="icon"><use href="#i-left" /></svg></button>
+                <button type="button" aria-label="Next month" onclick="shiftMonth(1)"><svg class="icon"><use href="#i-right" /></svg></button>
+              </div>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Month calendar"></div>
+            <div class="legend-bar" style="margin: var(--space-5) 0 0">
+              <div class="legend-item"><span class="legend-swatch busy"></span>Classes</div>
+              <div class="legend-item"><span class="legend-swatch meeting"></span>Group meeting</div>
+              <div class="legend-item"><span class="legend-swatch free"></span>Your plans</div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header" style="margin-bottom: var(--space-4)">
+                <h2 class="card-title" id="agenda-title">Today</h2>
+                <span class="text-muted" id="agenda-count"></span>
+              </div>
+              <div class="timeline" id="agenda-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom: var(--space-4)">
+                <h2 class="card-title">Add a plan</h2>
+                <span class="badge badge-free" id="plan-date-badge"></span>
+              </div>
+              <form class="form-grid" id="plan-form" novalidate onsubmit="addPlan(event)">
+                <div class="form-group">
+                  <label class="form-label" for="plan-title">What are you planning?</label>
+                  <input class="form-control" id="plan-title" type="text" placeholder="e.g. Revise for MATH 351 quiz" maxlength="60" />
+                </div>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="plan-start">From</label>
+                    <input class="form-control" id="plan-start" type="time" value="18:00" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="plan-end">To</label>
+                    <input class="form-control" id="plan-end" type="time" value="19:00" />
+                  </div>
+                </div>
+                <div id="plan-error" class="slot-block error hidden" role="alert"></div>
+                <button class="btn btn-primary btn-block" type="submit"><svg class="icon"><use href="#i-plus" /></svg>Add to calendar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./scripts/core.js"></script>
+    <script>
+      const { Validate, Store, Notify, ValidationError, FreeSlotError, toMinutes, fmtRange, fmtDuration, escapeHtml, dateKey } = FS;
+
+      /* ============================================================ SESSION */
+      const user = FS.Auth.require(); // redirects to log in if needed
+      FS.initHeader(user);
+
+      /* ============================================================ CONSTANTS */
+      const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      const DAY_WINDOW = { start: 8 * 60, end: 18 * 60 };
+      const GRID_ROWS = ["08:00", "10:00", "12:00", "14:00", "16:00"];
+      const DURATIONS = [30, 60, 120];
+      const VIEWS = ["dashboard", "timetable", "groups", "calendar"];
+      const MAX_WEEK_OFFSET = 26;
+      const MAX_MONTH_OFFSET = 24;
+
+      // Sample class times used to seed a new account's timetable from its courses
+      const SAMPLE_TIMES = [
+        [0, "08:00", "10:00"], [1, "10:00", "12:00"], [2, "08:00", "10:00"], [3, "10:00", "12:00"], [4, "08:00", "10:00"],
+        [0, "14:00", "16:00"], [4, "14:00", "16:00"], [2, "16:00", "18:00"], [1, "08:00", "10:00"], [3, "08:00", "10:00"],
+      ];
+      const KIND_LABEL = ["Lecture", "Lecture", "Lab", "Lecture", "Tutorial", "Lecture", "Seminar", "Lab", "Tutorial", "Lecture"];
+
+      // Mutual free windows suggested by the group (day 0 = Monday)
+      const BASE_SLOTS = [
+        { dayIdx: 1, start: "14:00", end: "16:00", free: 5 },
+        { dayIdx: 3, start: "14:30", end: "16:00", free: 5 },
+        { dayIdx: 4, start: "10:00", end: "11:00", free: 5 },
+        { dayIdx: 0, start: "10:00", end: "11:00", free: 4, note: "One member has a class" },
+        { dayIdx: 2, start: "12:00", end: "13:00", free: 5 },
+      ];
+      const CLASSMATES = ["Daniel Mensah", "Eugene Gyabaah", "Nana Marfo", "Sylvester Abban-Otoo", "James Opoku", "Randy Afful", "Prince Amoah"];
+
+      /* ============================================================ DATES */
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayIdx = (today.getDay() + 6) % 7;
+
+      function dateFor(dayIdx, offset = weekOffset) {
+        const d = new Date(today);
+        d.setDate(d.getDate() - todayIdx + dayIdx + offset * 7);
+        return d;
+      }
+
+      /** Next date (today or later) that falls on dayIdx, skipping today if `end` has passed. */
+      function nextDateFor(dayIdx, end) {
+        let diff = (dayIdx - todayIdx + 7) % 7;
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        if (diff === 0 && end && toMinutes(end) <= nowMins) diff = 7;
+        const d = new Date(today);
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      const dayIndexOf = (d) => (d.getDay() + 6) % 7;
+      const sameDay = (a, b) => dateKey(a) === dateKey(b);
+      const shortDate = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+
+      /* ============================================================ DATA (per user) */
+      function seedSchedule() {
+        const s = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+        (user.courses || []).forEach((c, i) => {
+          const [day, start, end] = SAMPLE_TIMES[i % SAMPLE_TIMES.length];
+          s[day].push({ title: c.code, start, end, meta: `${c.name} · ${KIND_LABEL[i]}` });
+        });
+        return s;
+      }
+
+      function seedMeetings() {
+        const first = (user.courses || []).find((c) => c.findGroup);
+        if (!first) return [];
+        const d = nextDateFor(2, "13:00");
+        return [{ title: `${first.code} group sync`, course: first.code, date: dateKey(d), start: "12:00", end: "13:00", place: "Library Study Room B" }];
+      }
+
+      const SCHEDULE_KEY = FS.userKey("schedule");
+      const MEETINGS_KEY = FS.userKey("meetings");
+      const PLANS_KEY = FS.userKey("plans");
+      const JOINED_KEY = FS.userKey("joined");
+
+      let schedule = Store.get(SCHEDULE_KEY, null);
+      if (!schedule) {
+        schedule = seedSchedule();
+        Store.set(SCHEDULE_KEY, schedule);
+      }
+      let meetings = Store.get(MEETINGS_KEY, null);
+      if (!meetings) {
+        meetings = seedMeetings();
+        Store.set(MEETINGS_KEY, meetings);
+      }
+      let plans = Store.get(PLANS_KEY, {});
+      let joinedCodes = Store.get(JOINED_KEY, []);
+
+      const saveSchedule = () => Store.set(SCHEDULE_KEY, schedule);
+      const saveMeetings = () => Store.set(MEETINGS_KEY, meetings);
+      const savePlans = () => Store.set(PLANS_KEY, plans);
+
+      const groupCourses = (user.courses || []).filter((c) => c.findGroup);
+
+      /* ============================================================ STATE */
+      let weekOffset = 0;
+      let selectedDay = todayIdx;
+      let minDuration = 60;
+      let selectedSlot = null;
+      let currentCourse = groupCourses[0] || null;
+      let calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let calSelected = new Date(today);
+
+      /* ============================================================ HELPERS */
+      function icon(name) {
+        return `<svg class="icon"><use href="#i-${name}" /></svg>`;
+      }
+
+      function overlaps(aStart, aEnd, bStart, bEnd) {
+        return toMinutes(aStart) < toMinutes(bEnd) && toMinutes(aEnd) > toMinutes(bStart);
+      }
+
+      function meetingsOn(d) {
+        const key = dateKey(d);
+        return meetings.filter((m) => m.date === key);
+      }
+
+      /** Busy items (classes + meetings) on a specific date. */
+      function busyOn(d) {
+        const classes = schedule[dayIndexOf(d)].map((c) => ({ ...c, type: "busy" }));
+        const meets = meetingsOn(d).map((m) => ({ title: m.title, start: m.start, end: m.end, meta: m.place, type: "meeting" }));
+        return [...classes, ...meets].sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+      }
+
+      /** Free gaps (>= minLen) in the 08:00–18:00 window on a date. */
+      function freeGaps(d, minLen = 60) {
+        const busy = busyOn(d)
+          .map((b) => [Math.max(toMinutes(b.start), DAY_WINDOW.start), Math.min(toMinutes(b.end), DAY_WINDOW.end)])
+          .filter(([a, b]) => b > a)
+          .sort((x, y) => x[0] - y[0]);
+        const gaps = [];
+        let cursor = DAY_WINDOW.start;
+        for (const [a, b] of busy) {
+          if (a > cursor) gaps.push([cursor, a]);
+          cursor = Math.max(cursor, b);
+        }
+        if (cursor < DAY_WINDOW.end) gaps.push([cursor, DAY_WINDOW.end]);
+        return gaps.filter(([a, b]) => b - a >= minLen);
+      }
+
+      function freeMinutes(d) {
+        return freeGaps(d, 1).reduce((sum, [a, b]) => sum + (b - a), 0);
+      }
+
+      /* ============================================================ NAVIGATION */
+      const switchView = FS.safe(function (viewId, activeBtn) {
+        if (!VIEWS.includes(viewId)) throw new FreeSlotError("That page doesn't exist.");
+        document.querySelectorAll(".view-section").forEach((sec) => sec.classList.add("hidden"));
+        document.getElementById("view-" + viewId).classList.remove("hidden");
+
+        activeBtn = activeBtn || document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          btn.removeAttribute("aria-current");
+        });
+        if (activeBtn) {
+          activeBtn.classList.add("active");
+          activeBtn.setAttribute("aria-current", "page");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (location.hash.slice(1) !== viewId) history.replaceState(null, "", "#" + viewId);
+      });
+      FS.onNavigate = (view) => switchView(view);
+
+      function openAddSlot() {
+        switchView("timetable");
+        setTimeout(() => document.getElementById("activity-title").focus({ preventScroll: true }), 300);
+      }
+
+      /* ============================================================ HOME */
+      function renderWeekStrip() {
+        document.getElementById("week-month").textContent = dateFor(0)
+          .toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+          .toUpperCase();
+
+        document.getElementById("week-strip").innerHTML = DAY_NAMES.map((name, i) => {
+          const d = dateFor(i);
+          const isToday = sameDay(d, today);
+          const isActive = i === selectedDay;
+          return `<button type="button" role="tab" aria-selected="${isActive}"
+              class="day-pill${isActive ? " active" : ""}${isToday ? " today" : ""}"
+              onclick="selectDay(${i})" aria-label="${name} ${d.getDate()}">
+              <span class="dow">${name[0]}</span><span class="dom">${d.getDate()}</span>
+            </button>`;
+        }).join("");
+      }
+
+      function renderHero() {
+        const d = dateFor(selectedDay);
+        const mins = freeMinutes(d);
+        const hours = Math.round((mins / 60) * 10) / 10;
+        document.getElementById("hero-date").textContent = `${DAY_NAMES[selectedDay]} · ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
+        document.getElementById("hero-title").innerHTML = `${sameDay(d, today) ? "Your day" : DAY_NAMES[selectedDay]} has<br />${hours} open hour${hours === 1 ? "" : "s"}`;
+        document.getElementById("hero-ring-label").textContent = `${hours}h`;
+        const circumference = 2 * Math.PI * 36;
+        document.getElementById("hero-ring").style.strokeDashoffset = circumference * (1 - mins / (DAY_WINDOW.end - DAY_WINDOW.start));
+      }
+
+      function renderTimeline() {
+        const d = dateFor(selectedDay);
+        document.getElementById("timeline-title").textContent = sameDay(d, today) ? "Today's timetable" : `${DAY_NAMES[selectedDay]}'s timetable`;
+
+        const items = [
+          ...busyOn(d),
+          ...freeGaps(d, 60).map(([a, b]) => ({ title: "Open slot", start: FS.minutesToTime(a), end: FS.minutesToTime(b), meta: `Free · ${fmtDuration(b - a)}`, type: "free" })),
+        ].sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+
+        const iconFor = { busy: "book", meeting: "users", free: "plus" };
+        document.getElementById("day-timeline").innerHTML = items.length
+          ? items
+              .map(
+                (s, i) => `<div class="timeline-row" style="animation-delay:${i * 50}ms">
+                  <span class="timeline-time">${s.start}</span>
+                  <div class="timeline-item ${s.type}">
+                    <span class="tile-icon">${icon(iconFor[s.type])}</span>
+                    <div style="min-width:0"><strong>${escapeHtml(s.title)}</strong><small>${escapeHtml(s.meta)}</small></div>
+                  </div>
+                </div>`,
+              )
+              .join("")
+          : `<div class="empty-state">No classes scheduled — the whole day is yours.</div>`;
+      }
+
+      function renderGrid() {
+        let html = `<div class="grid-header">Time</div>`;
+        html += DAY_NAMES.slice(0, 5).map((d) => `<div class="grid-header">${d.slice(0, 3)}</div>`).join("");
+        for (const row of GRID_ROWS) {
+          const rowStart = toMinutes(row);
+          html += `<div class="time-label">${row}</div>`;
+          for (let day = 0; day < 5; day++) {
+            const entry = busyOn(dateFor(day)).find((b) => toMinutes(b.start) >= rowStart && toMinutes(b.start) < rowStart + 120);
+            html += entry
+              ? `<div class="grid-cell"><div class="slot-block ${entry.type}">${escapeHtml(entry.title)}</div></div>`
+              : `<div class="grid-cell"><div class="slot-block free">Free</div></div>`;
+          }
+        }
+        document.getElementById("timetable-grid").innerHTML = html;
+      }
+
+      function upcomingMeetings() {
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        return meetings
+          .filter((m) => m.date > dateKey(today) || (m.date === dateKey(today) && toMinutes(m.end) > nowMins))
+          .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+      }
+
+      function renderMeetings() {
+        const list = upcomingMeetings();
+        document.getElementById("meeting-count").textContent = list.length;
+        document.getElementById("confirmed-meetings-list").innerHTML = list.length
+          ? list
+              .map((m) => {
+                const d = FS.parseDateKey(m.date);
+                return `<div class="meeting-item">
+                  <div class="date-tile"><span class="dow">${DAY_NAMES[dayIndexOf(d)].slice(0, 3)}</span><span class="dom">${d.getDate()}</span></div>
+                  <div style="min-width:0">
+                    <strong>${escapeHtml(m.title)}</strong>
+                    <small>${fmtRange(m.start, m.end)}</small>
+                    <small>${escapeHtml(m.place)}</small>
+                  </div>
+                </div>`;
+              })
+              .join("")
+          : `<div class="empty-state">No meetings yet. Find a time in Groups.</div>`;
+      }
+
+      function renderStats() {
+        let classes = 0;
+        let free = 0;
+        for (let d = 0; d < 5; d++) {
+          classes += schedule[d].length;
+          free += freeMinutes(dateFor(d, 0));
+        }
+        document.getElementById("stat-classes").textContent = classes;
+        document.getElementById("stat-free").textContent = `${Math.round(free / 60)}h`;
+        document.getElementById("stat-meetings").textContent = upcomingMeetings().length;
+      }
+
+      function renderClassList() {
+        const rows = [];
+        for (let d = 0; d < 5; d++) {
+          schedule[d]
+            .map((c, idx) => ({ ...c, idx }))
+            .sort((a, b) => toMinutes(a.start) - toMinutes(b.start))
+            .forEach((c) => rows.push({ ...c, day: d }));
+        }
+        document.getElementById("class-list").innerHTML = rows.length
+          ? rows
+              .map(
+                (c) => `<div class="timeline-row">
+                  <span class="timeline-time">${DAY_NAMES[c.day].slice(0, 3)}</span>
+                  <div class="timeline-item busy">
+                    <span class="tile-icon">${icon("book")}</span>
+                    <div style="min-width:0"><strong>${escapeHtml(c.title)}</strong><small>${fmtRange(c.start, c.end)} · ${escapeHtml(c.meta)}</small></div>
+                    <button type="button" class="remove-btn" aria-label="Remove ${escapeHtml(c.title)} on ${DAY_NAMES[c.day]}" onclick="removeClass(${c.day}, ${c.idx})">${icon("x")}</button>
+                  </div>
+                </div>`,
+              )
+              .join("")
+          : `<div class="empty-state">No classes yet — add your first one above.</div>`;
+      }
+
+      function renderDashboard() {
+        renderWeekStrip();
+        renderHero();
+        renderTimeline();
+        renderGrid();
+        renderMeetings();
+        renderStats();
+        renderClassList();
+        renderCalendar();
+      }
+
+      const selectDay = FS.safe(function (i) {
+        selectedDay = Validate.integer(i, "Day", { min: 0, max: 6 });
+        renderWeekStrip();
+        renderHero();
+        renderTimeline();
+      });
+
+      const shiftWeek = FS.safe(function (delta) {
+        const next = weekOffset + delta;
+        if (Math.abs(next) > MAX_WEEK_OFFSET) throw new FreeSlotError(`You can browse up to ${MAX_WEEK_OFFSET} weeks ahead or back.`);
+        weekOffset = next;
+        renderWeekStrip();
+        renderHero();
+        renderTimeline();
+        renderGrid();
+      });
+
+      /* ============================================================ TIMETABLE */
+      const handleAddSlot = FS.safe(
+        function () {
+          const title = Validate.text(document.getElementById("activity-title").value, "Course / activity name", { min: 2, max: 60, field: "activity-title" });
+          const day = Validate.oneOf(document.getElementById("activity-day").value, DAY_NAMES.slice(0, 5), "Day", "activity-day");
+          const startStr = document.getElementById("start-time").value;
+          const endStr = document.getElementById("end-time").value;
+          const { start, end } = Validate.timeRange(startStr, endStr, {
+            startField: "start-time",
+            endField: "end-time",
+            earliest: 6 * 60,
+            latest: 22 * 60,
+          });
+
+          const dayIdx = DAY_NAMES.indexOf(day);
+          const clash = schedule[dayIdx].find((c) => overlaps(c.start, c.end, startStr, endStr));
+          if (clash) {
+            throw new ValidationError(`This overlaps “${clash.title}” (${fmtRange(clash.start, clash.end)}) on ${day}.`, "start-time");
+          }
+          if (schedule[dayIdx].length >= 8) throw new ValidationError(`${day} already has 8 classes — that's the maximum.`, "activity-day");
+
+          const course = (user.courses || []).find((c) => title.toUpperCase().startsWith(c.code));
+          schedule[dayIdx].push({ title, start: startStr, end: endStr, meta: course ? `${course.name} · ${fmtDuration(end - start)}` : `Added by you · ${fmtDuration(end - start)}` });
+          saveSchedule();
+
+          const feedback = document.getElementById("timetable-feedback");
+          feedback.className = "slot-block free";
+          feedback.textContent = `Saved “${title}” on ${day}, ${fmtRange(startStr, endStr)} (${start}–${end} min).`;
+          document.getElementById("activity-title").value = "";
+
+          weekOffset = 0;
+          selectedDay = dayIdx;
+          renderDashboard();
+          filterSlots();
+          Notify.add(`${title} added to your timetable on ${day}, ${fmtRange(startStr, endStr)}.`, { type: "info", link: "app.html#dashboard" });
+          FS.toast(`${title} added to ${day}`);
+        },
+        { form: "timetable-form", errorBox: "timetable-feedback" },
+      );
+
+      const removeClass = FS.safe(function (day, idx) {
+        const list = schedule[day];
+        if (!list || !list[idx]) throw new FreeSlotError("That class no longer exists — refresh and try again.");
+        const [removed] = list.splice(idx, 1);
+        saveSchedule();
+        renderDashboard();
+        filterSlots();
+        FS.toast(`Removed ${removed.title} on ${DAY_NAMES[day]}`, "info");
+      });
+
+      /* ============================================================ GROUPS */
+      function membersFor(course) {
+        const seed = groupCourses.indexOf(course);
+        const mates = [0, 1, 2, 3].map((k) => CLASSMATES[(seed + k) % CLASSMATES.length]);
+        return [{ name: `${user.name} (you)`, you: true }, ...mates.map((name) => ({ name }))];
+      }
+
+      function inviteCodeFor(course) {
+        return `${course.code.replace(/\s+/g, "")}-G${(groupCourses.indexOf(course) % 6) + 1}`;
+      }
+
+      /** The group's suggested slots that still fit everyone, including you. */
+      function slotsFor(course) {
+        const shift = groupCourses.indexOf(course);
+        return BASE_SLOTS.map((s, i) => BASE_SLOTS[(i + shift) % BASE_SLOTS.length])
+          .map((s) => ({ ...s, date: nextDateFor(s.dayIdx, s.end) }))
+          .filter((s) => !busyOn(s.date).some((b) => overlaps(b.start, b.end, s.start, s.end)));
+      }
+
+      function renderCourseChips() {
+        const hasGroups = groupCourses.length > 0;
+        document.getElementById("groups-body").classList.toggle("hidden", !hasGroups);
+        document.getElementById("groups-empty").classList.toggle("hidden", hasGroups);
+        document.getElementById("course-chips").innerHTML = groupCourses
+          .map(
+            (c) => `<button type="button" role="tab" class="chip${c === currentCourse ? " active" : ""}" aria-selected="${c === currentCourse}"
+                onclick="selectCourse('${escapeHtml(c.code)}')">${escapeHtml(c.code)}</button>`,
+          )
+          .join("");
+      }
+
+      function renderGroup() {
+        if (!currentCourse) return;
+        const members = membersFor(currentCourse);
+        document.getElementById("group-eyebrow").textContent = `${currentCourse.code} · ${currentCourse.name}`;
+        document.getElementById("invite-code").textContent = `Invite code: ${inviteCodeFor(currentCourse)}`;
+        document.getElementById("group-avatars").innerHTML = members
+          .map((m, i) => `<span class="avatar c${(i % 5) + 1}" title="${escapeHtml(m.name)}">${escapeHtml(FS.initials(m.name))}</span>`)
+          .join("");
+        document.getElementById("member-list").innerHTML = members
+          .map(
+            (m, i) => `<li class="member-item">
+              <span class="avatar c${(i % 5) + 1}">${escapeHtml(FS.initials(m.name))}</span>
+              <span class="name">${escapeHtml(m.name)}</span>
+              <span class="badge badge-free">Synced</span>
+            </li>`,
+          )
+          .join("");
+        document.getElementById("member-count").textContent = members.length;
+        document.getElementById("sync-label").textContent = `${members.length} of ${members.length} schedules added`;
+      }
+
+      const selectCourse = FS.safe(function (code) {
+        const course = groupCourses.find((c) => c.code === code);
+        if (!course) throw new FreeSlotError(`You haven't chosen a study group for ${code}.`);
+        currentCourse = course;
+        selectedSlot = null;
+        renderCourseChips();
+        renderGroup();
+        filterSlots();
+      });
+
+      function filterSlots() {
+        if (!currentCourse) return;
+        const members = membersFor(currentCourse);
+        const visible = slotsFor(currentCourse)
+          .map((s, idx) => ({ ...s, idx, mins: toMinutes(s.end) - toMinutes(s.start) }))
+          .filter((s) => s.mins >= minDuration)
+          .sort((a, b) => b.free - a.free || a.date - b.date);
+
+        if (!visible.some((s) => s.idx === selectedSlot)) selectedSlot = visible.length ? visible[0].idx : null;
+
+        document.getElementById("mutual-slots-container").innerHTML = visible.length
+          ? visible
+              .map((s, i) => {
+                const isSelected = s.idx === selectedSlot;
+                const dots = members.map((_, k) => `<i class="${k < s.free ? "" : "off"}"></i>`).join("");
+                return `<button type="button" role="radio" aria-checked="${isSelected}"
+                    class="free-slot-card${isSelected ? " selected" : ""}" style="animation-delay:${i * 60}ms"
+                    onclick="selectSlot(${s.idx})">
+                  <div class="date-tile"><span class="dow">${DAY_NAMES[s.dayIdx].slice(0, 3)}</span><span class="dom">${s.date.getDate()}</span></div>
+                  <div class="slot-meta">
+                    <span class="slot-time">${fmtRange(s.start, s.end)}</span>
+                    <span class="slot-day">${s.note || "Everyone can make it"} · ${fmtDuration(s.mins)}</span>
+                    <span class="avail-dots" aria-label="${s.free} of ${members.length} available">${dots}</span>
+                  </div>
+                  ${i === 0 ? '<span class="badge badge-top">Top pick</span>' : ""}
+                </button>`;
+              })
+              .join("")
+          : `<div class="empty-state">No shared windows this long. Try a shorter meeting length.</div>`;
+
+        document.getElementById("match-count").textContent = `${visible.length} match${visible.length === 1 ? "" : "es"}`;
+        const label = minDuration >= 60 ? `${minDuration / 60}-hour` : `${minDuration}-minute`;
+        document.getElementById("match-notice").classList.toggle("warn", !visible.length);
+        document.getElementById("match-notice-text").textContent = visible.length ? `Matches your ${label} preference` : `Nothing fits a ${label} meeting this week`;
+        document.getElementById("confirm-btn").disabled = selectedSlot === null;
+        document.getElementById("details-link").disabled = selectedSlot === null;
+      }
+
+      const setDuration = FS.safe(function (mins, btn) {
+        minDuration = Number(Validate.oneOf(mins, DURATIONS, "Meeting length", "duration-filter"));
+        document.querySelectorAll("#duration-filter .seg-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-checked", b === btn);
+        });
+        filterSlots();
+      });
+
+      const selectSlot = FS.safe(function (idx) {
+        if (!slotsFor(currentCourse)[idx]) throw new FreeSlotError("That time is no longer available. Please pick another.");
+        selectedSlot = idx;
+        filterSlots();
+      });
+
+      function getSelectedSlot() {
+        if (!currentCourse) throw new ValidationError("Choose a study group first.");
+        if (selectedSlot === null) throw new ValidationError("Pick one of the suggested times first.");
+        const slot = slotsFor(currentCourse)[selectedSlot];
+        if (!slot) throw new ValidationError("That time is no longer free — please choose another.");
+        return slot;
+      }
+
+      const confirmSelected = FS.safe(
+        function () {
+          const s = getSelectedSlot();
+          const clash = busyOn(s.date).find((b) => overlaps(b.start, b.end, s.start, s.end));
+          if (clash) throw new ValidationError(`You now have “${clash.title}” at that time. Pick another slot.`);
+
+          meetings.push({ title: `${currentCourse.code} group meeting`, course: currentCourse.code, date: dateKey(s.date), start: s.start, end: s.end, place: "Venue to be confirmed" });
+          saveMeetings();
+          selectedSlot = null;
+
+          weekOffset = Math.round((s.date - dateFor(0, 0)) / (7 * 864e5)) >= 1 ? 1 : 0;
+          selectedDay = s.dayIdx;
+          renderDashboard();
+          filterSlots();
+          switchView("dashboard");
+          const when = `${shortDate(s.date)}, ${fmtRange(s.start, s.end)}`;
+          Notify.add(`Meeting confirmed for ${currentCourse.code}: ${when}. Your group has been notified.`, { type: "meeting", link: "app.html#dashboard" });
+          FS.toast(`Meeting confirmed for ${when}`);
+        },
+        { errorBox: "group-error" },
+      );
+
+      const openBooking = FS.safe(
+        function () {
+          const s = getSelectedSlot();
+          const params = new URLSearchParams({ course: currentCourse.code, date: dateKey(s.date), start: s.start, end: s.end, free: s.free });
+          location.href = `./booking.html?${params}`;
+        },
+        { errorBox: "group-error" },
+      );
+
+      const joinGroup = FS.safe(function () {
+        const input = document.getElementById("join-code");
+        const code = Validate.inviteCode(input.value, "join-code");
+        if (groupCourses.some((c) => inviteCodeFor(c) === code)) throw new ValidationError("You're already a member of that group.", "join-code");
+        if (joinedCodes.includes(code)) throw new ValidationError(`You've already asked to join ${code}. Hang tight!`, "join-code");
+        joinedCodes.push(code);
+        Store.set(JOINED_KEY, joinedCodes);
+        input.value = "";
+        Notify.add(`Join request sent to ${code}. You'll be notified when a member accepts.`, { type: "group", link: "app.html#groups" });
+        FS.toast(`Request sent to join ${code}`);
+      });
+
+      /* ============================================================ CALENDAR */
+      function eventsFor(d) {
+        const key = dateKey(d);
+        const classes = schedule[dayIndexOf(d)].map((s) => ({ ...s, kind: "busy" }));
+        const meets = meetingsOn(d).map((m) => ({ title: m.title, start: m.start, end: m.end, meta: m.place, kind: "meeting" }));
+        const mine = (plans[key] || []).map((p, i) => ({ ...p, meta: `Your plan · ${fmtRange(p.start, p.end)}`, kind: "plan", planIdx: i }));
+        return [...classes, ...meets, ...mine].sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+      }
+
+      function renderCalendar() {
+        document.getElementById("cal-month").textContent = calMonth.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+        const start = new Date(calMonth);
+        start.setDate(1 - dayIndexOf(calMonth));
+
+        let html = "";
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          if (i === 35 && d.getMonth() !== calMonth.getMonth()) break;
+          const kinds = [...new Set(eventsFor(d).map((e) => e.kind))];
+          const cls = [
+            "cal-day",
+            d.getMonth() !== calMonth.getMonth() ? "outside" : "",
+            i % 7 >= 5 ? "weekend" : "",
+            sameDay(d, today) ? "today" : "",
+            sameDay(d, calSelected) ? "selected" : "",
+          ].filter(Boolean).join(" ");
+          html += `<button type="button" role="gridcell" class="${cls}" aria-selected="${sameDay(d, calSelected)}"
+              aria-label="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}, ${kinds.length ? "has events" : "free"}"
+              onclick="selectCalDay('${dateKey(d)}')">
+              ${d.getDate()}<span class="cal-dots">${kinds.map((k) => `<i class="${k}"></i>`).join("")}</span>
+            </button>`;
+        }
+        document.getElementById("cal-grid").innerHTML = html;
+        renderAgenda();
+      }
+
+      function renderAgenda() {
+        document.getElementById("agenda-title").textContent = sameDay(calSelected, today) ? "Today" : shortDate(calSelected);
+        document.getElementById("plan-date-badge").textContent = calSelected.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+        const items = eventsFor(calSelected);
+        document.getElementById("agenda-count").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+        const iconFor = { busy: "book", meeting: "users", plan: "spark" };
+        document.getElementById("agenda-list").innerHTML = items.length
+          ? items
+              .map(
+                (e, i) => `<div class="timeline-row" style="animation-delay:${i * 50}ms">
+                  <span class="timeline-time">${e.start}</span>
+                  <div class="timeline-item ${e.kind}">
+                    <span class="tile-icon">${icon(iconFor[e.kind])}</span>
+                    <div style="min-width:0"><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml(e.meta)}</small></div>
+                    ${e.kind === "plan" ? `<button type="button" class="remove-btn" aria-label="Remove plan" onclick="removePlan(${e.planIdx})">${icon("x")}</button>` : ""}
+                  </div>
+                </div>`,
+              )
+              .join("")
+          : `<div class="empty-state">Nothing planned — a great day to get ahead.</div>`;
+      }
+
+      const selectCalDay = FS.safe(function (key) {
+        calSelected = Validate.dateKey(key, "Calendar date");
+        if (calSelected.getMonth() !== calMonth.getMonth() || calSelected.getFullYear() !== calMonth.getFullYear()) {
+          calMonth = new Date(calSelected.getFullYear(), calSelected.getMonth(), 1);
+        }
+        FS.clearErrors(document.getElementById("plan-form"));
+        document.getElementById("plan-error").classList.add("hidden");
+        renderCalendar();
+      });
+
+      const shiftMonth = FS.safe(function (delta) {
+        const target = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1);
+        const monthsAway = (target.getFullYear() - today.getFullYear()) * 12 + target.getMonth() - today.getMonth();
+        if (Math.abs(monthsAway) > MAX_MONTH_OFFSET) throw new FreeSlotError(`The calendar goes up to ${MAX_MONTH_OFFSET} months ahead or back.`);
+        calMonth = target;
+        renderCalendar();
+      });
+
+      function calGoToday() {
+        calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        calSelected = new Date(today);
+        renderCalendar();
+      }
+
+      const addPlan = FS.safe(
+        function () {
+          const title = Validate.text(document.getElementById("plan-title").value, "Plan title", { min: 2, max: 60, field: "plan-title" });
+          const startStr = document.getElementById("plan-start").value;
+          const endStr = document.getElementById("plan-end").value;
+          const { start } = Validate.timeRange(startStr, endStr, { startField: "plan-start", endField: "plan-end", minDuration: 10 });
+
+          if (calSelected < today) throw new ValidationError("You can't add plans to a day that has already passed.");
+          if (sameDay(calSelected, today) && start < now.getHours() * 60 + now.getMinutes()) {
+            throw new ValidationError("That start time has already passed today.", "plan-start");
+          }
+
+          const key = dateKey(calSelected);
+          const existing = plans[key] || [];
+          const clash = existing.find((p) => overlaps(p.start, p.end, startStr, endStr));
+          if (clash) throw new ValidationError(`You already planned “${clash.title}” at ${fmtRange(clash.start, clash.end)}.`, "plan-start");
+          if (existing.length >= 10) throw new ValidationError("You can add up to 10 plans per day.");
+
+          plans[key] = [...existing, { title, start: startStr, end: endStr }];
+          savePlans();
+          document.getElementById("plan-title").value = "";
+          renderCalendar();
+          const when = shortDate(calSelected);
+          Notify.add(`Reminder set: “${title}” on ${when}, ${fmtRange(startStr, endStr)}.`, { type: "plan", link: "app.html#calendar" });
+          FS.toast(`Planned “${title}” for ${when}`);
+        },
+        { form: "plan-form", errorBox: "plan-error" },
+      );
+
+      const removePlan = FS.safe(function (idx) {
+        const key = dateKey(calSelected);
+        if (!plans[key] || !plans[key][idx]) throw new FreeSlotError("That plan no longer exists.");
+        const [removed] = plans[key].splice(idx, 1);
+        if (!plans[key].length) delete plans[key];
+        savePlans();
+        renderCalendar();
+        FS.toast(`Removed “${removed.title}”`, "info");
+      });
+
+      /* ============================================================ INIT */
+      document.getElementById("semester-badge").textContent = `Level ${user.level} · Semester ${user.semester}`;
+      document.getElementById("dash-eyebrow").textContent = user.program;
+      document.getElementById("my-courses").innerHTML = (user.courses || [])
+        .map((c) => `<option value="${escapeHtml(`${c.code} ${c.name}`)}"></option>`)
+        .join("");
+
+      renderDashboard();
+      renderCourseChips();
+      renderGroup();
+      filterSlots();
+
+      const initialView = location.hash.slice(1);
+      if (VIEWS.includes(initialView)) switchView(initialView);
+
+      const params = new URLSearchParams(location.search);
+      if (params.has("welcome")) {
+        FS.toast(`Welcome to FreeSlot, ${user.name.split(" ")[0]}! Your account is ready.`);
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
+    </script>
+  </body>
+</html>

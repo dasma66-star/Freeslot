@@ -3,14 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FreeSlot - Book a Slot</title>
+  <title>FreeSlot — Book a slot</title>
+  <link rel="stylesheet" href="../styles/main.css">
 </head>
 <body>
-  <h1>Book a Slot</h1>
-  <form>
-    <label>Date <input type="date"></label>
-    <label>Time <input type="time"></label>
-    <button type="submit">Book</button>
-  </form>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand-logo" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FreeSlot</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-container" style="max-width: 560px">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Quick booking</span>
+        <h1 class="page-title">Book a slot</h1>
+        <p class="page-subtitle">Pick a date and time to reserve.</p>
+      </div>
+    </div>
+
+    <form class="card form-grid view-section">
+      <div class="form-group">
+        <label class="form-label" for="slot-date">Date</label>
+        <input class="form-control" id="slot-date" type="date" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="slot-time">Time</label>
+        <input class="form-control" id="slot-time" type="time" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">Book</button>
+    </form>
+  </main>
 </body>
 </html>

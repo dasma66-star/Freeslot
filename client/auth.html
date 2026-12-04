@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f1fe" />
+    <title>FreeSlot — Log in or create an account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./styles/auth.css" />
+  </head>
+  <body class="auth-body">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path d="m8 12.5 2.8 2.8L16.5 9.5" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    </svg>
+
+    <!-- Brand panel (desktop) -->
+    <aside class="auth-aside">
+      <a class="brand-logo" href="./index.html"><span class="brand-mark">F</span><span>FreeSlot</span></a>
+      <div>
+        <h2>Make room for<br />the whole group.</h2>
+        <ul>
+          <li><svg class="icon"><use href="#i-check" /></svg>Your classes, free time and meetings in one place</li>
+          <li><svg class="icon"><use href="#i-check" /></svg>Study groups for the courses you choose</li>
+          <li><svg class="icon"><use href="#i-check" /></svg>Shared free times found automatically</li>
+        </ul>
+      </div>
+      <small>Free for students.</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-top">
+        <a class="brand-logo" href="./index.html"><span class="brand-mark">F</span><span>FreeSlot</span></a>
+        <a class="link-btn" href="./index.html">← Home</a>
+      </div>
+
+      <div class="card auth-card view-section">
+        <div class="auth-tabs" role="tablist" aria-label="Account">
+          <button class="auth-tab" role="tab" id="tab-login" aria-controls="panel-login" onclick="setMode('login')">Log in</button>
+          <button class="auth-tab" role="tab" id="tab-signup" aria-controls="panel-signup" onclick="setMode('signup')">Sign up</button>
+        </div>
+
+        <!-- ================================================== LOG IN -->
+        <section id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="hidden">
+          <h1>Welcome back</h1>
+          <p class="page-subtitle">Log in to see your week and your groups.</p>
+
+          <form id="login-form" class="form-grid" novalidate onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label" for="li-email">Email</label>
+              <input class="form-control" id="li-email" type="email" autocomplete="email" placeholder="name@st.knust.edu.gh" />
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="li-password">Password</label>
+                <button type="button" class="link-btn" style="font-size: var(--font-size-xs)" onclick="forgotPassword()">Forgot password?</button>
+              </div>
+              <div class="input-wrap">
+                <input class="form-control" id="li-password" type="password" autocomplete="current-password" placeholder="Your password" />
+                <button type="button" class="reveal-btn" onclick="togglePassword('li-password', this)" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div id="login-error" class="slot-block error hidden" role="alert"></div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="login-submit">Log in</button>
+          </form>
+          <p class="auth-foot">New to FreeSlot? <button class="link-btn" type="button" onclick="setMode('signup')">Create an account</button></p>
+        </section>
+
+        <!-- ================================================== SIGN UP -->
+        <section id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="hidden">
+          <div class="stepper" aria-hidden="true">
+            <span class="step-dot" data-step="1">1 · Account</span>
+            <span class="step-dot" data-step="2">2 · Your studies</span>
+            <span class="step-dot" data-step="3">3 · Courses &amp; groups</span>
+          </div>
+
+          <form id="signup-form" novalidate onsubmit="handleSignup(event)">
+            <!-- STEP 1: ACCOUNT -->
+            <div class="step-panel" id="step-1">
+              <h1>Create your account</h1>
+              <p class="page-subtitle">It takes about two minutes.</p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="su-name">Full name</label>
+                  <input class="form-control" id="su-name" type="text" autocomplete="name" placeholder="e.g. Ama Mensah" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="su-email">Student email</label>
+                  <input class="form-control" id="su-email" type="email" autocomplete="email" placeholder="name@st.knust.edu.gh" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="su-password">Password</label>
+                  <div class="input-wrap">
+                    <input class="form-control" id="su-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" oninput="updateStrength()" />
+                    <button type="button" class="reveal-btn" onclick="togglePassword('su-password', this)" aria-label="Show password">Show</button>
+                  </div>
+                  <div class="strength" id="strength" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <span class="hint">Use 8+ characters with letters and numbers.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="su-confirm">Confirm password</label>
+                  <input class="form-control" id="su-confirm" type="password" autocomplete="new-password" placeholder="Type it again" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: STUDIES -->
+            <div class="step-panel hidden" id="step-2">
+              <h1>Your studies</h1>
+              <p class="page-subtitle">We use this to suggest your courses and match you with coursemates.</p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="su-program">Programme</label>
+                  <select class="form-control" id="su-program">
+                    <option value="">Choose your programme…</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <span class="form-label" id="su-level-label">Level</span>
+                  <div class="segmented cols-4" id="su-level" role="radiogroup" aria-labelledby="su-level-label" tabindex="-1"></div>
+                </div>
+                <div class="form-group">
+                  <span class="form-label" id="su-semester-label">Semester</span>
+                  <div class="segmented cols-2" id="su-semester" role="radiogroup" aria-labelledby="su-semester-label" tabindex="-1"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="su-count">How many courses are you taking this semester?</label>
+                  <div class="count-stepper">
+                    <button type="button" aria-label="Fewer courses" onclick="changeCount(-1)">−</button>
+                    <input id="su-count" type="number" inputmode="numeric" min="1" max="10" value="5" />
+                    <button type="button" aria-label="More courses" onclick="changeCount(1)">+</button>
+                  </div>
+                  <span class="hint">Between 1 and 10 courses.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: COURSES & GROUPS -->
+            <div class="step-panel hidden" id="step-3">
+              <h1>Courses &amp; study groups</h1>
+              <p class="page-subtitle" id="course-intro">Enter your courses and switch on the ones you'd like to find a study group for.</p>
+              <div class="course-head">
+                <span class="section-label" id="course-count-label">Your courses</span>
+                <button type="button" class="link-btn" onclick="useSuggestions()">Use suggestions</button>
+              </div>
+              <datalist id="course-suggest"></datalist>
+              <div class="course-rows" id="course-rows"></div>
+              <div class="notice group-summary" id="group-summary">
+                <svg class="icon"><use href="#i-check" /></svg><span id="group-summary-text">0 courses selected for study groups</span>
+              </div>
+              <div id="courses-error" class="slot-block error hidden mt-4" role="alert"></div>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn btn-outline hidden" id="back-btn" onclick="prevStep()">Back</button>
+              <button type="button" class="btn btn-primary" id="next-btn" onclick="nextStep()">Continue <svg class="icon"><use href="#i-arrow" /></svg></button>
+              <button type="submit" class="btn btn-primary hidden" id="create-btn">Create account</button>
+            </div>
+          </form>
+          <p class="auth-foot">Already have an account? <button class="link-btn" type="button" onclick="setMode('login')">Log in</button></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./scripts/core.js"></script>
+    <script src="./scripts/catalog.js"></script>
+    <script>
+      const { Validate, Auth, Notify, ValidationError, FreeSlotError } = FS;
+      const CAT = FreeSlotCatalog;
+      const params = new URLSearchParams(location.search);
+      const next = Auth.safeNext(params.get("next"));
+
+      // Already signed in? Go straight to the app.
+      if (Auth.current()) location.replace(`./${next}`);
+
+      /* ------------------------------------------------------ state */
+      let step = 1;
+      let level = "";
+      let semester = "";
+      let courses = []; // [{ code, name, findGroup }]
+      let lastSuggestKey = "";
+
+      /* ------------------------------------------------- tabs / mode */
+      function setMode(mode) {
+        if (!["login", "signup"].includes(mode)) throw new FreeSlotError(`Unknown page mode “${mode}”.`);
+        const isLogin = mode === "login";
+        document.getElementById("panel-login").classList.toggle("hidden", !isLogin);
+        document.getElementById("panel-signup").classList.toggle("hidden", isLogin);
+        document.getElementById("tab-login").classList.toggle("active", isLogin);
+        document.getElementById("tab-signup").classList.toggle("active", !isLogin);
+        document.getElementById("tab-login").setAttribute("aria-selected", isLogin);
+        document.getElementById("tab-signup").setAttribute("aria-selected", !isLogin);
+        params.set("mode", mode);
+        history.replaceState(null, "", `?${params}`);
+        document.title = `FreeSlot — ${isLogin ? "Log in" : "Create an account"}`;
+      }
+
+      function togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      }
+
+      /* ------------------------------------------------------ log in */
+      const handleLogin = FS.safe(
+        async function () {
+          const email = Validate.email(document.getElementById("li-email").value, "li-email");
+          const password = Validate.required(document.getElementById("li-password").value, "Password", "li-password");
+          const btn = document.getElementById("login-submit");
+          btn.disabled = true;
+          btn.textContent = "Logging in…";
+          try {
+            const user = await Auth.logIn(email, password);
+            Notify.add(`Welcome back, ${user.name.split(" ")[0]}! You logged in on ${new Date().toLocaleDateString("en-GB", { weekday: "long" })}.`, { type: "info" });
+            location.href = `./${next}`;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Log in";
+          }
+        },
+        { errorBox: "login-error" },
+      );
+
+      const forgotPassword = FS.safe(function () {
+        const raw = document.getElementById("li-email").value;
+        const email = Validate.email(raw, "li-email");
+        if (!Auth.emailExists(email)) throw new FS.AuthError("There's no account with that email.", "li-email");
+        FS.toast("Password reset needs the FreeSlot server, which isn't connected yet. Ask your group admin for help.", "info");
+      });
+
+      /* ----------------------------------------------- sign up: step 1 */
+      function passwordScore(pw) {
+        let score = 0;
+        if (pw.length >= 8) score++;
+        if (/[A-Za-z]/.test(pw) && /\d/.test(pw)) score++;
+        if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+        if (/[^A-Za-z0-9]/.test(pw) || pw.length >= 12) score++;
+        return pw ? Math.max(score, 1) : 0;
+      }
+
+      function updateStrength() {
+        document.getElementById("strength").dataset.score = passwordScore(document.getElementById("su-password").value);
+      }
+
+      function validateStep1() {
+        const name = Validate.personName(document.getElementById("su-name").value, "su-name");
+        const email = Validate.email(document.getElementById("su-email").value, "su-email");
+        if (Auth.emailExists(email)) throw new FS.AuthError("An account with this email already exists. Log in instead.", "su-email");
+        const password = Validate.password(document.getElementById("su-password").value, "su-password");
+        const confirm = document.getElementById("su-confirm").value;
+        if (!confirm) throw new ValidationError("Please confirm your password.", "su-confirm");
+        if (confirm !== password) throw new ValidationError("Passwords don't match.", "su-confirm");
+        return { name, email, password };
+      }
+
+      /* ----------------------------------------------- sign up: step 2 */
+      function renderStudyOptions() {
+        const program = document.getElementById("su-program");
+        program.insertAdjacentHTML(
+          "beforeend",
+          CAT.PROGRAMS.map((p) => `<option value="${FS.escapeHtml(p)}">${FS.escapeHtml(p)}</option>`).join(""),
+        );
+
+        document.getElementById("su-level").innerHTML = CAT.LEVELS.map(
+          (l) => `<button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="${l}" onclick="pickLevel('${l}')">Level ${l}</button>`,
+        ).join("");
+        document.getElementById("su-semester").innerHTML = CAT.SEMESTERS.map(
+          (s) => `<button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="${s}" onclick="pickSemester('${s}')">Semester ${s}</button>`,
+        ).join("");
+      }
+
+      function markSegment(groupId, value) {
+        const group = document.getElementById(groupId);
+        group.classList.remove("invalid");
+        const err = group.parentElement.querySelector(`.field-error[data-for="${groupId}"]`);
+        if (err) err.remove();
+        group.querySelectorAll(".seg-btn").forEach((b) => {
+          const on = b.dataset.value === value;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-checked", on);
+        });
+      }
+
+      const pickLevel = FS.safe(function (value) {
+        level = Validate.oneOf(value, CAT.LEVELS, "Level", "su-level");
+        markSegment("su-level", value);
+      });
+
+      const pickSemester = FS.safe(function (value) {
+        semester = Validate.oneOf(value, CAT.SEMESTERS, "Semester", "su-semester");
+        markSegment("su-semester", value);
+      });
+
+      const changeCount = FS.safe(function (delta) {
+        const input = document.getElementById("su-count");
+        const current = Number(input.value) || 0;
+        const target = current + delta;
+        if (target < 1) throw new ValidationError("You need at least 1 course.", "su-count");
+        if (target > CAT.MAX_COURSES) throw new ValidationError(`You can add up to ${CAT.MAX_COURSES} courses.`, "su-count");
+        input.value = target;
+        input.dispatchEvent(new Event("input"));
+      });
+
+      function validateStep2() {
+        const program = Validate.oneOf(document.getElementById("su-program").value, CAT.PROGRAMS, "Programme", "su-program");
+        Validate.oneOf(level, CAT.LEVELS, "Level", "su-level");
+        Validate.oneOf(semester, CAT.SEMESTERS, "Semester", "su-semester");
+        const count = Validate.integer(document.getElementById("su-count").value, "Number of courses", {
+          min: 1,
+          max: CAT.MAX_COURSES,
+          field: "su-count",
+        });
+        return { program, level, semester, count };
+      }
+
+      /* ----------------------------------------------- sign up: step 3 */
+      function readCourseRows() {
+        document.querySelectorAll(".course-row").forEach((row, i) => {
+          courses[i] = {
+            code: row.querySelector(".c-code").value,
+            name: row.querySelector(".c-name").value,
+            findGroup: row.querySelector(".c-group").checked,
+          };
+        });
+      }
+
+      function renderCourseRows(count) {
+        readCourseRows();
+        courses = courses.slice(0, count);
+        while (courses.length < count) courses.push({ code: "", name: "", findGroup: false });
+
+        document.getElementById("course-count-label").textContent = `Your ${count} course${count === 1 ? "" : "s"}`;
+        document.getElementById("course-rows").innerHTML = courses
+          .map(
+            (c, i) => `<div class="course-row${c.findGroup ? " grouped" : ""}" style="animation-delay:${i * 40}ms">
+              <span class="course-num">${i + 1}</span>
+              <div class="form-group code-group">
+                <label class="sr-only" for="c-code-${i}">Course ${i + 1} code</label>
+                <input class="form-control c-code" id="c-code-${i}" list="course-suggest" placeholder="CSM 351" maxlength="10" value="${FS.escapeHtml(c.code)}" oninput="autofillName(${i})" />
+              </div>
+              <div class="form-group name-group">
+                <label class="sr-only" for="c-name-${i}">Course ${i + 1} name</label>
+                <input class="form-control c-name" id="c-name-${i}" placeholder="Course name" maxlength="80" value="${FS.escapeHtml(c.name)}" />
+              </div>
+              <label class="switch" title="Find a study group for this course">
+                <input type="checkbox" class="c-group" id="c-group-${i}" ${c.findGroup ? "checked" : ""} onchange="onGroupToggle(this)" />
+                <span class="track"></span><span class="switch-label">Find group</span>
+              </label>
+            </div>`,
+          )
+          .join("");
+        updateGroupSummary();
+      }
+
+      function fillSuggestions(force) {
+        const program = document.getElementById("su-program").value;
+        const suggestions = CAT.suggestedCourses(program, level);
+        if (!suggestions.length) {
+          if (force) throw new FreeSlotError("We don't have suggestions for this programme yet — type your course codes in.");
+          return;
+        }
+        readCourseRows();
+        courses = courses.map((c, i) =>
+          force || (!c.code && !c.name)
+            ? suggestions[i] ? { ...suggestions[i], findGroup: c.findGroup } : c
+            : c,
+        );
+        renderCourseRows(courses.length);
+        if (force) FS.toast(`Filled in suggested Level ${level} courses`, "info");
+      }
+
+      const useSuggestions = FS.safe(() => fillSuggestions(true));
+
+      function renderSuggestList() {
+        const program = document.getElementById("su-program").value;
+        document.getElementById("course-suggest").innerHTML = CAT.suggestedCourses(program, level)
+          .map((c) => `<option value="${FS.escapeHtml(c.code)}">${FS.escapeHtml(c.name)}</option>`)
+          .join("");
+        document.getElementById("course-intro").textContent = CAT.suggestedCourses(program, level).length
+          ? `We've suggested ${program} Level ${level} courses — edit anything, then switch on the courses you want a study group for.`
+          : "Enter your course codes and names, then switch on the ones you'd like a study group for.";
+      }
+
+      function autofillName(i) {
+        const codeInput = document.getElementById(`c-code-${i}`);
+        const nameInput = document.getElementById(`c-name-${i}`);
+        const code = codeInput.value.trim().toUpperCase().replace(/^([A-Z]+) ?/, "$1 ");
+        const match = CAT.suggestedCourses(document.getElementById("su-program").value, level).find((c) => c.code === code);
+        if (match && !nameInput.value.trim()) nameInput.value = match.name;
+      }
+
+      function onGroupToggle(input) {
+        input.closest(".course-row").classList.toggle("grouped", input.checked);
+        document.getElementById("courses-error").classList.add("hidden");
+        updateGroupSummary();
+      }
+
+      function updateGroupSummary() {
+        const n = document.querySelectorAll(".c-group:checked").length;
+        const box = document.getElementById("group-summary");
+        box.classList.toggle("warn", n === 0);
+        document.getElementById("group-summary-text").textContent = n
+          ? `${n} course${n === 1 ? "" : "s"} selected for study groups`
+          : "Switch on at least one course to find a study group";
+      }
+
+      function validateStep3() {
+        readCourseRows();
+        const seen = new Map();
+        const cleaned = courses.map((c, i) => {
+          const code = Validate.courseCode(c.code, `c-code-${i}`);
+          if (seen.has(code)) throw new ValidationError(`${code} is already listed as course ${seen.get(code) + 1}.`, `c-code-${i}`);
+          seen.set(code, i);
+          const name = Validate.text(c.name, "Course name", { min: 3, max: 80, field: `c-name-${i}` });
+          return { code, name, findGroup: Boolean(c.findGroup) };
+        });
+        if (!cleaned.some((c) => c.findGroup)) {
+          throw new ValidationError("Choose at least one course you'd like to find a study group for.");
+        }
+        return cleaned;
+      }
+
+      /* ------------------------------------------------ step control */
+      function showStep(n) {
+        step = n;
+        [1, 2, 3].forEach((i) => document.getElementById(`step-${i}`).classList.toggle("hidden", i !== n));
+        document.querySelectorAll(".step-dot").forEach((d) => {
+          const s = Number(d.dataset.step);
+          d.classList.toggle("done", s < n);
+          d.classList.toggle("current", s === n);
+        });
+        document.getElementById("back-btn").classList.toggle("hidden", n === 1);
+        document.getElementById("next-btn").classList.toggle("hidden", n === 3);
+        document.getElementById("create-btn").classList.toggle("hidden", n !== 3);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const firstInput = document.querySelector(`#step-${n} input, #step-${n} select`);
+        if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 250);
+      }
+
+      const nextStep = FS.safe(
+        function () {
+          if (step === 1) {
+            validateStep1();
+            showStep(2);
+          } else if (step === 2) {
+            const { count } = validateStep2();
+            renderSuggestList();
+            renderCourseRows(count);
+            const key = `${document.getElementById("su-program").value}|${level}`;
+            if (key !== lastSuggestKey) {
+              fillSuggestions(false);
+              lastSuggestKey = key;
+            }
+            showStep(3);
+          }
+        },
+        { form: "signup-form", errorBox: "courses-error" },
+      );
+
+      function prevStep() {
+        if (step === 3) readCourseRows();
+        if (step > 1) showStep(step - 1);
+      }
+
+      const handleSignup = FS.safe(
+        async function () {
+          if (step !== 3) return nextStep();
+          const account = validateStep1();
+          const studies = validateStep2();
+          const chosen = validateStep3();
+          if (chosen.length !== studies.count) {
+            throw new ValidationError(`You said you're taking ${studies.count} courses but listed ${chosen.length}.`);
+          }
+
+          const btn = document.getElementById("create-btn");
+          btn.disabled = true;
+          btn.textContent = "Creating account…";
+          try {
+            const user = await Auth.signUp(
+              {
+                name: account.name,
+                email: account.email,
+                program: studies.program,
+                level: studies.level,
+                semester: studies.semester,
+                courses: chosen,
+              },
+              account.password,
+            );
+            const groups = chosen.filter((c) => c.findGroup);
+            Notify.seed([
+              { text: `Welcome to FreeSlot, ${user.name.split(" ")[0]}! Your ${chosen.length} courses are set up.`, type: "info", link: "app.html#timetable" },
+              { text: `3 shared free times found for your ${groups[0].code} study group this week.`, type: "group", link: "app.html#groups" },
+              { text: "Tip: plan study sessions and deadlines on the Calendar tab.", type: "plan", link: "app.html#calendar" },
+            ]);
+            location.href = `./${next.includes("?") ? next : next.replace(/(#|$)/, "?welcome=1$1")}`;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Create account";
+          }
+        },
+        { errorBox: "courses-error" },
+      );
+
+      /* --------------------------------------------------------- init */
+      renderStudyOptions();
+      document.getElementById("su-program").addEventListener("change", (e) => {
+        e.target.classList.remove("invalid");
+      });
+      document.getElementById("su-count").addEventListener("input", (e) => {
+        e.target.classList.remove("invalid");
+      });
+      setMode(params.get("mode") === "login" ? "login" : "signup");
+      showStep(1);
+    </script>
+  </body>
+</html>
